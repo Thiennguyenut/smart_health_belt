@@ -68,7 +68,7 @@ src/drivers/   nói chuyện với từng thiết bị (MPU6050, MAX30102, DHT11
 src/platform/  thanh ghi STM32: clock, I2C, UART, DMA, ADC, watchdog
 ```
 
-Tầng trên chỉ gọi tầng dưới. Nhờ vậy các thuật toán ở `src/app/` chạy được trên máy tính để test (`tests/`): thay tầng `platform` bằng bản giả ([tests/fakes/platform.h](../tests/fakes/platform.h)).
+Tầng trên chỉ gọi tầng dưới. Nhờ vậy các thuật toán ở `src/app/` chạy được trên máy tính để test: thay tầng `platform` bằng bản giả.
 
 ### 1.3. Luồng dữ liệu
 

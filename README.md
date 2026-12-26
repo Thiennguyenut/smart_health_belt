@@ -9,7 +9,6 @@
 ![Toolchain](https://img.shields.io/badge/ARM%20GCC-14.2-0091BD?logo=arm&logoColor=white)
 ![Build](https://img.shields.io/badge/build-CMake%20%2B%20Ninja-064F8C?logo=cmake&logoColor=white)
 ![IoT](https://img.shields.io/badge/IoT-Blynk%20%2B%20ESP--01-23C48E)
-![Tests](https://img.shields.io/badge/host%20tests-134%20checks%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 [Tính năng](#-tính-năng) •
@@ -72,7 +71,6 @@ Mạch chính tự thiết kế theo schematic **MainBoard V0.12**.
 | DHT11 | 1 dây (open-drain) | PA8 | cần pull-up 4,7–10 kΩ lên 3V3 nếu module không có |
 | MQ-2 | ADC1_IN0 | PA0 | AO qua cầu chia 10k/15k: `Vadc = 0,6 · Vao` |
 | ESP-01 (socket J8) | USART2 115200 | PA2 TX → RX ESP · PA3 RX ← TX ESP | firmware **ESP-AT** gốc, không cần nạp lại; EN, GPIO0 kéo lên 10 kΩ |
-| LED ngoài / trong | GPIO | PB12 / PB13 | active high, LED tự nháy |
 | LED trên Blue Pill | GPIO | PC13 | nháy nhanh = ngã, nháy chậm = khói, sáng liền = lỗi cảm biến |
 | Debug (tùy chọn) | USART1 115200 8N1 | PA9 TX · PA10 RX | log sự kiện + gõ lệnh |
 | ST-Link | SWD | PA13 · PA14 | nạp code, đọc trạng thái khi đang chạy |
@@ -130,7 +128,6 @@ Nối ST-Link (SWDIO, SWCLK, GND), BOOT0 = 0, bật nguồn mạch rồi chạy:
 
 | Lệnh | Tác dụng |
 |---|---|
-| `./tools/build.ps1 -Test` | Build + chạy host test trên PC |
 | `./tools/build.ps1 -Clean` | Xóa thư mục build rồi build lại |
 | `./tools/build.ps1 -Snapshot` | Build bản **không có** Wi-Fi / token vào `firmware/` (để nộp, chia sẻ) |
 | `./tools/max_status.ps1` | Đọc trạng thái MAX30102 / MPU6050 / Blynk qua ST-Link khi mạch đang chạy |
@@ -275,7 +272,6 @@ smart_health_belt/
 │   └── platform/platform.c/.h  clock, I2C, UART + DMA, ADC, watchdog
 ├── board/                      startup, linker script
 ├── vendor/                     ST HAL + CMSIS (không sửa)
-├── tests/                      host test chạy trên PC + platform giả lập
 ├── tools/                      build.ps1, flash.ps1, max_status.ps1, verify_firmware.py
 ├── firmware/                   HEX / BIN / ELF build sẵn (không có Wi-Fi / token)
 └── docs/                       hướng dẫn đọc code, lưu đồ thuật toán, nguồn gốc code
@@ -293,14 +289,6 @@ Project không dùng file `.ioc`; khởi tạo phần cứng nằm ở `src/plat
 | [Lưu đồ giải thuật](docs/LUU_DO_GIAI_THUAT.md) | Lưu đồ từng khối, bảng datastream |
 | [Nguồn gốc code](docs/THIRD_PARTY.md) | Phần dùng lại, phần sửa, phần viết mới |
 
-## ⚠️ Giới hạn
-
-- Ngưỡng ngã / va chạm là điểm khởi đầu, **chưa hiệu chỉnh** khi đeo ở eo.
-- **Hướng gắn MPU6050:** thuật toán ngã coi tư thế đứng là lúc mặt module MPU6050 **nằm ngang** (pitch, roll ≈ 0°) và nghiêng ≥ 65° là nằm. Nếu gắn module dựng đứng, áp vào bụng, thì lúc đứng đã bị tính là nghiêng: có thể báo ngã nhầm hoặc bỏ sót khi nằm ngửa / sấp. Phải gắn module nằm ngang, hoặc sửa code theo hướng gắn thật.
-- MAX30102 đo ở **đầu ngón tay** đặt lên cảm biến trên đai; chưa kiểm chứng việc đo qua da vùng eo.
-- Nhịp tim / SpO2 là **ước lượng phục vụ học tập, chưa hiệu chuẩn, không dùng cho mục đích y tế**.
-- MQ-2 cho chỉ số tương đối so với lúc khởi động, **không phải ppm**. DHT11 đo không khí tại đai, không phải thân nhiệt.
-- Kết nối Blynk không mã hóa (TCP cổng 80, như thư viện Blynk bản không SSL).
 
 ## 📄 Giấy phép và nguồn gốc
 
