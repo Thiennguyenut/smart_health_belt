@@ -2,7 +2,7 @@
 /config/user_config.private.h
 __pycache__/
 # Tai lieu noi bo: chi giu tren may
-/docs/1.REVIEW_CODE.md
-/docs/2.BAO_CAO_REVIEW_CODE_VA_THUYET_MINH_GIAI_THUAT.md
+/docs/REVIEW_CODE.md
+/docs/BAO_CAO_REVIEW_CODE_VA_THUYET_MINH_GIAI_THUAT.md
 /docs/SOURCE_AUDIT.md
 /docs/verification/

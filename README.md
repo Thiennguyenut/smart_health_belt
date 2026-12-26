@@ -220,7 +220,7 @@ Thử phát hiện thật một cách an toàn: lắc / nghiêng mạnh cảm bi
 | DHT11 | Xung khởi động 20 ms không chặn, giải mã 40 bit theo độ dài xung, checksum | [`dht11.c`](src/drivers/dht11.c) |
 | Blynk | ESP-01 làm modem (lệnh AT); STM32 tự nói giao thức nhị phân Blynk; gửi khi đổi đáng kể; kết nối lại nhiều cấp | [`esp8266.c`](src/drivers/esp8266.c), [`cloud.c`](src/app/cloud.c) |
 
-📖 Giải thích chi tiết từng thuật toán, kèm sơ đồ và lần theo code: **[docs/4.HUONG_DAN_DOC_HIEU_THUAT_TOAN.md](docs/4.HUONG_DAN_DOC_HIEU_THUAT_TOAN.md)**
+📖 Giải thích chi tiết từng thuật toán, kèm sơ đồ và lần theo code: **[docs/HUONG_DAN_DOC_HIEU_THUAT_TOAN.md](docs/HUONG_DAN_DOC_HIEU_THUAT_TOAN.md)**
 
 <details>
 <summary><b>🔧 Xử lý sự cố</b></summary>
@@ -289,8 +289,8 @@ Project không dùng file `.ioc`; khởi tạo phần cứng nằm ở `src/plat
 
 | Tài liệu | Nội dung |
 |---|---|
-| ⭐ [4. Hướng dẫn đọc hiểu thuật toán](docs/4.HUONG_DAN_DOC_HIEU_THUAT_TOAN.md) | **Đọc đầu tiên**: giải thích toàn bộ code theo luồng dữ liệu |
-| [3. Lưu đồ giải thuật](docs/3.LUU_DO_GIAI_THUAT.md) | Lưu đồ từng khối, bảng datastream |
+| ⭐ [Hướng dẫn đọc hiểu thuật toán](docs/HUONG_DAN_DOC_HIEU_THUAT_TOAN.md) | **Đọc đầu tiên**: giải thích toàn bộ code theo luồng dữ liệu |
+| [Lưu đồ giải thuật](docs/LUU_DO_GIAI_THUAT.md) | Lưu đồ từng khối, bảng datastream |
 | [Nguồn gốc code](docs/THIRD_PARTY.md) | Phần dùng lại, phần sửa, phần viết mới |
 
 ## ⚠️ Giới hạn
