@@ -1,14 +1,14 @@
 ﻿# Chẩn đoán MAX30102 qua ST-Link khi mạch đang chạy (không cần USB-UART, không reset mạch).
 #   ./tools/max_status.ps1          -> đọc 2 lần cách nhau 2 s rồi kết luận
 #   ./tools/max_status.ps1 -Watch   -> đọc liên tục mỗi 2 s (Ctrl+C để thoát), đặt tay lên cảm biến để xem
-# Mạch phải đang chạy đúng firmware build từ build/bin/smart_helmet.elf (địa chỉ biến lấy từ file này).
+# Mạch phải đang chạy đúng firmware build từ build/bin/smart_health_belt.elf (địa chỉ biến lấy từ file này).
 # Nối ST-Link: SWDIO, SWCLK, GND (+3.3V nếu mạch chưa có nguồn). Đóng STM32CubeProgrammer GUI nếu đang mở.
 param([switch]$Watch,
       [string]$Programmer = 'STM32_Programmer_CLI',
       [string]$Elf = '')
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $Elf) { $Elf = Join-Path $root 'build/bin/smart_helmet.elf' }
+if (-not $Elf) { $Elf = Join-Path $root 'build/bin/smart_health_belt.elf' }
 if (-not (Test-Path $Elf)) { throw "Không thấy $Elf - chạy ./tools/build.ps1 trước." }
 if (-not (Get-Command $Programmer -ErrorAction SilentlyContinue)) {
     $default = 'C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe'
@@ -16,13 +16,13 @@ if (-not (Get-Command $Programmer -ErrorAction SilentlyContinue)) {
 }
 
 # ---- Vị trí các trường trong app_model_t: biên dịch một file nhỏ bằng chính ARM-GCC ----
-$tmpDir = Join-Path $env:TEMP 'helmet_max_status'
+$tmpDir = Join-Path $env:TEMP 'belt_max_status'
 New-Item -ItemType Directory -Force $tmpDir | Out-Null
 $fields = 'max_part','max_led_red','max_led_ir','ir_raw','red_raw','hr','spo2_x10','finger','hr_valid',
           'spo2_valid','optical_samples','fifo_overflows','optical.valid','optical.errors','network_ready',
           'max_diag_step','max_diag_value','max_diag_i2c_err','mpu_diag_step','mpu_diag_value','mpu_diag_i2c_err',
           'motion.valid'
-$lines = @('#include <stddef.h>', '#include "app_model.h"', 'const unsigned int helmet_offsets[] = {')
+$lines = @('#include <stddef.h>', '#include "app_model.h"', 'const unsigned int belt_offsets[] = {')
 foreach ($f in $fields) { $lines += "    offsetof(app_model_t, $f)," }
 $lines += '    sizeof(app_model_t) };'
 $src = Join-Path $tmpDir 'offsets.c'; $obj = Join-Path $tmpDir 'offsets.o'; $bin = Join-Path $tmpDir 'offsets.bin'

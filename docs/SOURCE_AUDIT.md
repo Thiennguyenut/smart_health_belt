@@ -1,4 +1,4 @@
-# Selection for SmartHelmet V0.12 firmware
+# Selection for Smart Health Belt V0.12 firmware
 
 | MODULE | ORIGINAL FUNCTION | ACTION | REASON |
 |---|---|---|---|

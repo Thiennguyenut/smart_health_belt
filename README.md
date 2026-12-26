@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪖 Smart Helmet — Mũ bảo hiểm thông minh
+# 🩺 Smart Health Belt — Đai sức khỏe thông minh đeo eo
 
 **Firmware STM32F103C8T6 (Blue Pill) phát hiện ngã / va chạm, khói, đo nhịp tim và gửi toàn bộ thông số lên app Blynk IoT qua Wi-Fi**
 
@@ -9,7 +9,7 @@
 ![Toolchain](https://img.shields.io/badge/ARM%20GCC-14.2-0091BD?logo=arm&logoColor=white)
 ![Build](https://img.shields.io/badge/build-CMake%20%2B%20Ninja-064F8C?logo=cmake&logoColor=white)
 ![IoT](https://img.shields.io/badge/IoT-Blynk%20%2B%20ESP--01-23C48E)
-![Tests](https://img.shields.io/badge/host%20tests-125%20checks%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/host%20tests-134%20checks%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 [Tính năng](#-tính-năng) •
@@ -24,7 +24,7 @@
 
 ---
 
-Bài tập lớn môn **Hệ thống nhúng**. Mũ đọc 4 cảm biến, tự quyết định mức cảnh báo, báo động tại chỗ bằng LED và đẩy dữ liệu lên điện thoại qua **app Blynk IoT**. Khi có ngã hoặc khói, điện thoại nhận **thông báo đẩy**.
+Bài tập lớn môn **Thiết kế Hệ thống nhúng**. Thiết bị là một chiếc **đai đeo ở eo**: đọc 4 cảm biến, tự quyết định mức cảnh báo, báo động tại chỗ bằng LED và đẩy dữ liệu lên điện thoại qua **app Blynk IoT**. Khi có ngã hoặc khói, điện thoại nhận **thông báo đẩy**.
 
 ## ✨ Tính năng
 
@@ -34,7 +34,7 @@ Bài tập lớn môn **Hệ thống nhúng**. Mũ đọc 4 cảm biến, tự q
 | 💥 | **Phát hiện va chạm mạnh** (≥ 4 g kèm thay đổi đột ngột, hoặc quay rất nhanh) | MPU6050 |
 | ❤️ | **Nhịp tim và SpO2** (ước lượng phục vụ học tập), tự chỉnh dòng LED | MAX30102 |
 | 🔥 | **Cảnh báo khói / khí gas** có tự sấy nóng và hiệu chuẩn đường nền | MQ-2 |
-| 🌡️ | **Nhiệt độ, độ ẩm** trong mũ | DHT11 |
+| 🌡️ | **Nhiệt độ, độ ẩm** không khí tại đai | DHT11 |
 | 📱 | **App Blynk IoT**: 6 số liệu, thông báo đẩy khi ngã / khói, nút giả lập ngã | ESP-01 |
 | 🚨 | **Báo động tại chỗ** bằng LED, vẫn chạy khi mất mạng | LED |
 | 🛡️ | **Tự phục hồi**: watchdog 2,5 s, cảm biến lỗi tự khởi tạo lại, Wi-Fi / TCP tự kết nối lại | — |
@@ -101,8 +101,8 @@ Mạch chính tự thiết kế theo schematic **MainBoard V0.12**.
 ### 1. Tải code và điền Wi-Fi / Blynk
 
 ```powershell
-git clone https://github.com/Thiennguyenut/smart-helmet-STM32F103C8T6.git
-cd smart-helmet-STM32F103C8T6
+git clone https://github.com/Thiennguyenut/smart_health_belt.git
+cd smart_health_belt
 copy config\user_config.private.example.h config\user_config.private.h
 ```
 
@@ -124,7 +124,7 @@ Mở `config/user_config.private.h` và điền (lấy Template ID, Auth Token �
 Nối ST-Link (SWDIO, SWCLK, GND), BOOT0 = 0, bật nguồn mạch rồi chạy:
 
 ```powershell
-./tools/build.ps1          # build -> build/bin/smart_helmet.hex
+./tools/build.ps1          # build -> build/bin/smart_health_belt.hex
 ./tools/flash.ps1          # nạp + kiểm tra + reset qua ST-Link
 ```
 
@@ -135,7 +135,7 @@ Nối ST-Link (SWDIO, SWCLK, GND), BOOT0 = 0, bật nguồn mạch rồi chạy:
 | `./tools/build.ps1 -Snapshot` | Build bản **không có** Wi-Fi / token vào `firmware/` (để nộp, chia sẻ) |
 | `./tools/max_status.ps1` | Đọc trạng thái MAX30102 / MPU6050 / Blynk qua ST-Link khi mạch đang chạy |
 
-Sau khi nạp: **để mũ đứng yên ~2 s** (hiệu chuẩn gyro). Khoảng 10–20 s sau, thiết bị trên app chuyển **Online**.
+Sau khi nạp: **giữ đai đứng yên ~2 s** (hiệu chuẩn gyro). Khoảng 10–20 s sau, thiết bị trên app chuyển **Online**.
 
 > [!TIP]
 > File HEX có sẵn trong [`firmware/`](firmware) **không** chứa Wi-Fi / token nên không lên được Blynk. Để demo, hãy nạp bản tự build trong `build/bin/`.
@@ -148,23 +148,23 @@ Làm trên **blynk.cloud** (máy tính) và app **Blynk IoT** (điện thoại),
 
 | Chân | Tên | Kiểu | Đơn vị | Min – Max | Ý nghĩa |
 |:-:|---|---|---|---|---|
-| V0 | Temperature | Double | °C | 0 – 60 | nhiệt độ trong mũ |
-| V1 | Độ ẩm | Double | % | 0 – 100 | độ ẩm trong mũ |
+| V0 | Temperature | Double | °C | 0 – 60 | nhiệt độ không khí tại đai |
+| V1 | Độ ẩm | Double | % | 0 – 100 | độ ẩm không khí tại đai |
 | V2 | Chi so khoi | Integer | % | 0 – 500 | chỉ số MQ-2: 100 = không khí sạch, ≥ 180 = báo khói |
 | V3 | Trang thai nga | Integer | | 0 – 1 | 1 = đang cảnh báo ngã / va chạm |
 | V4 | Nhip tim | Integer | bpm | 0 – 220 | 0 = chưa đo được |
 | V5 | SpO2 | Integer | % | 0 – 100 | 0 = chưa đo được |
-| V6 | Gia lap nga | Integer | | 0 – 1 | **app → mũ**: nút Push, bấm = giả lập ngã |
+| V6 | Gia lap nga | Integer | | 0 – 1 | **app → đai**: nút Push, bấm = giả lập ngã |
 | V8 | Canh bao khoi | Integer | | 0 – 1 | 1 = đang cảnh báo khói (giữ 5 s); độc lập với V3 |
 
 <details>
 <summary><b>Các bước tạo template, event và thiết bị</b></summary>
 
-1. **Developer Zone → My Templates → New Template**: Name `Smart Helmet`, Hardware **ESP8266**, Connection **WiFi**.
+1. **Developer Zone → My Templates → New Template**: Name `Smart Health Belt`, Hardware **ESP8266**, Connection **WiFi**.
 2. Tab **Datastreams**: tạo các Virtual Pin như bảng trên.
 3. Tab **Events**: tạo `fall_alarm` (Critical) và `smoke_alarm` (Warning), bật **Notifications** để điện thoại hiện thông báo.
 4. Tab **Web Dashboard** (trên điện thoại: mở thiết bị → biểu tượng cờ lê): Gauge cho V0, V1, V2, V4, V5; LED hoặc Value Display cho V3, V8; Button (Push) cho V6. **Save**.
-5. **Devices → New Device → From template → Smart Helmet** → **Device Info**: chép `BLYNK_TEMPLATE_ID` và `BLYNK_AUTH_TOKEN` vào file private.
+5. **Devices → New Device → From template → Smart Health Belt** → **Device Info**: chép `BLYNK_TEMPLATE_ID` và `BLYNK_AUTH_TOKEN` vào file private.
 6. Vùng server xem ở góc dưới bên phải trang blynk.cloud (vd **SGP1** → `sgp1.blynk.cloud`). Sai vùng thì server báo token không hợp lệ.
 
 **Datastream tùy chọn** (đang tắt; muốn dùng thì tạo datastream rồi đổi `-1` trong `config/app_config.h` thành số chân): `BLYNK_PIN_PITCH`, `BLYNK_PIN_ROLL` (góc, Double), `BLYNK_PIN_ALARM` (mã cảnh báo 0–3), `BLYNK_PIN_STATUS` (trạng thái dạng chữ), `BLYNK_PIN_LED` (Switch), `BLYNK_PIN_SIM_SMOKE`, `BLYNK_PIN_CLEAR` (Button Push).
@@ -175,11 +175,11 @@ Làm trên **blynk.cloud** (máy tính) và app **Blynk IoT** (điện thoại),
 
 ## 🎬 Kịch bản demo
 
-1. **Bật nguồn, để mũ đứng yên ~2 s.**
+1. **Bật nguồn, giữ đai đứng yên ~2 s.**
 2. Sau 10–20 s, app hiện **Online**: V0, V1 có số ngay; V2 có số sau ~25 s (MQ-2 sấy nóng 20 s ở chế độ demo).
 3. **Đặt đầu ngón tay nhẹ, giữ yên** lên MAX30102 → sau 5–10 s V4 (nhịp tim), V5 (SpO2) có số.
 4. **Bấm nút V6** trên app → LED nháy, **V3 = 1**, điện thoại nhận thông báo `fall_alarm` → 15 s sau tự về 0.
-5. **Tắt Wi-Fi:** mũ vẫn báo động bằng LED; app hiện Offline; bật lại Wi-Fi thì tự kết nối và gửi lại toàn bộ số liệu.
+5. **Tắt Wi-Fi:** đai vẫn báo động bằng LED; app hiện Offline; bật lại Wi-Fi thì tự kết nối và gửi lại toàn bộ số liệu.
 
 **Mức cảnh báo** (ưu tiên từ trên xuống):
 
@@ -202,7 +202,7 @@ Làm trên **blynk.cloud** (máy tính) và app **Blynk IoT** (điện thoại),
 | `status` | In một lần toàn bộ thông số |
 | `help` | Danh sách lệnh |
 
-Thử phát hiện thật một cách an toàn: lắc / nghiêng mạnh cảm biến có kiểm soát; đưa que hương đã tắt lửa lại gần MQ-2. **Không** cho người ngã hay đập mũ mạnh, không dùng gas hay lửa trần.
+Thử phát hiện thật một cách an toàn: lắc / nghiêng mạnh cảm biến có kiểm soát; đưa que hương đã tắt lửa lại gần MQ-2. **Không** cho người ngã hay đập đai mạnh, không dùng gas hay lửa trần.
 
 </details>
 
@@ -229,7 +229,7 @@ Thử phát hiện thật một cách an toàn: lắc / nghiêng mạnh cảm bi
 |---|---|
 | App báo **Offline** | Wi-Fi phải là 2,4 GHz; SSID / mật khẩu / token / `BLYNK_HOST` trong file private; đã nạp bản `build/bin` chứ không phải `firmware/` |
 | Nhịp tim luôn 0 | Đặt tay **nhẹ** và **giữ yên** 5–10 s; ấn mạnh làm mất nhịp, cử động làm cửa sổ 4 s bị loại |
-| LED trong sáng liền (lỗi cảm biến) | Sau khi bật phải để mũ đứng yên 2 s; chạy `./tools/max_status.ps1` để xem cảm biến nào lỗi và mã lỗi I2C |
+| LED trong sáng liền (lỗi cảm biến) | Sau khi bật phải giữ đai đứng yên 2 s; chạy `./tools/max_status.ps1` để xem cảm biến nào lỗi và mã lỗi I2C |
 | V2 không có số | MQ-2 cần sấy 20 s (demo) hoặc 180 s (`APP_DEMO_MODE 0`) |
 
 **Log trên UART1** (nếu cắm USB-UART):
@@ -250,7 +250,7 @@ Thử phát hiện thật một cách an toàn: lắc / nghiêng mạnh cảm bi
 <summary><b>Xem cây thư mục</b></summary>
 
 ```text
-smart-helmet-STM32F103C8T6/
+smart_health_belt/
 ├── CMakeLists.txt              build firmware
 ├── config/
 │   ├── user_config.h           cấu hình chung: server Blynk, APP_DEMO_MODE (KHÔNG ghi mật khẩu ở đây)
@@ -298,9 +298,11 @@ Project không dùng file `.ioc`; khởi tạo phần cứng nằm ở `src/plat
 
 ## ⚠️ Giới hạn
 
-- Ngưỡng ngã / va chạm là điểm khởi đầu, **chưa hiệu chỉnh** theo vị trí gắn trên mũ thật.
+- Ngưỡng ngã / va chạm là điểm khởi đầu, **chưa hiệu chỉnh** khi đeo ở eo.
+- **Hướng gắn MPU6050:** thuật toán ngã coi tư thế đứng là lúc mặt module MPU6050 **nằm ngang** (pitch, roll ≈ 0°) và nghiêng ≥ 65° là nằm. Nếu gắn module dựng đứng, áp vào bụng, thì lúc đứng đã bị tính là nghiêng: có thể báo ngã nhầm hoặc bỏ sót khi nằm ngửa / sấp. Phải gắn module nằm ngang, hoặc sửa code theo hướng gắn thật.
+- MAX30102 đo ở **đầu ngón tay** đặt lên cảm biến trên đai; chưa kiểm chứng việc đo qua da vùng eo.
 - Nhịp tim / SpO2 là **ước lượng phục vụ học tập, chưa hiệu chuẩn, không dùng cho mục đích y tế**.
-- MQ-2 cho chỉ số tương đối so với lúc khởi động, **không phải ppm**. DHT11 đo không khí trong mũ, không phải thân nhiệt.
+- MQ-2 cho chỉ số tương đối so với lúc khởi động, **không phải ppm**. DHT11 đo không khí tại đai, không phải thân nhiệt.
 - Kết nối Blynk không mã hóa (TCP cổng 80, như thư viện Blynk bản không SSL).
 
 ## 📄 Giấy phép và nguồn gốc

@@ -250,7 +250,7 @@ int main(void)
     const uint8_t v10[]={20,0,10,0,7,'v','w',0,'1','0',0,'1'};
     server_sends(v10,sizeof(v10)); esp8266_task(); cloud_task();
     CHECK(g_app.base_led);
-    /* Công tắc giả lập nhịp tim V14: bật -> cờ sim_vitals, mũ gửi lại trạng thái 1; tắt -> 0 */
+    /* Công tắc giả lập nhịp tim V14: bật -> cờ sim_vitals, đai gửi lại trạng thái 1; tắt -> 0 */
     flush_tx(); flush_tx();                                    /* gửi hết phần đang chờ của V10 */
     const uint8_t v14_on[]={20,0,11,0,7,'v','w',0,'1','4',0,'1'};
     server_sends(v14_on,sizeof(v14_on)); esp8266_task(); cloud_task(); flush_tx();
@@ -295,7 +295,7 @@ int main(void)
     const uint8_t bad[]={0,(uint8_t)(login_id>>8),(uint8_t)login_id,0,9};
     server_sends(bad,5U); esp8266_task();
     CHECK(!g_app.network_ready && !esp8266_online() && esp8266_session()==2U);
-    /* Khi offline, cloud_task không gửi gì và mũ vẫn chạy bình thường */
+    /* Khi offline, cloud_task không gửi gì và đai vẫn chạy bình thường */
     before_tx=tx_count; cloud_task(); esp8266_task(); CHECK(tx_count==before_tx);
     /* Nhiễu UART lúc đang chạy lệnh AT -> làm lại từ AT sau 5 s. Khởi tạo lại UART đưa bộ đếm
        lỗi về 0, không được hiểu nhầm là lỗi mới (lỗi cũ: thử lại lần 2 và đổi sai baud) */

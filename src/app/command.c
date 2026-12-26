@@ -13,7 +13,7 @@ bool app_command(const char *line)
 {
     if (strcmp(line, "led_on") == 0) g_app.base_led = true;
     else if (strcmp(line, "led_off") == 0) g_app.base_led = false;
-    /* Sự kiện giả lập: trình diễn đường cảnh báo một cách an toàn, không cần va đập mũ. */
+    /* Sự kiện giả lập: trình diễn đường cảnh báo một cách an toàn, không cần va đập đai. */
     else if (strcmp(line, "sim_fall") == 0) g_app.sim_motion_request = true;
     else if (strcmp(line, "sim_smoke") == 0) g_app.sim_smoke_request = true;
     /* Nhịp tim / SpO2 giả lập (chỉ có tác dụng khi build với APP_SIM_VITALS = 1) */

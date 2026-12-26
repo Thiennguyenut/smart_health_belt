@@ -4,11 +4,11 @@
 #include "user_config.h"
 
 /* ---- Blynk IoT ----
- * Chân ảo (Virtual Pin) cho từng datastream, khớp template "Smart Helmet" của nhóm trên
+ * Chân ảo (Virtual Pin) cho từng datastream, khớp template "Smart Health Belt" của nhóm trên
  * blynk.cloud. Đặt -1 = không gửi (chưa tạo datastream đó). Muốn thêm: tạo datastream trên
  * blynk.cloud rồi đổi -1 thành số chân tương ứng và build lại. */
 #ifndef BLYNK_PIN_TEMP
-#define BLYNK_PIN_TEMP      0    /* Temperature: nhiệt độ trong mũ (°C, Double) */
+#define BLYNK_PIN_TEMP      0    /* Temperature: nhiệt độ không khí tại đai (°C, Double) */
 #endif
 #ifndef BLYNK_PIN_HUMIDITY
 #define BLYNK_PIN_HUMIDITY  1    /* Độ ẩm (%, Double) */
@@ -45,10 +45,10 @@
 #define BLYNK_PIN_STATUS    -1   /* Trạng thái dạng chữ (String) */
 #endif
 #ifndef BLYNK_PIN_LED
-#define BLYNK_PIN_LED       -1   /* Công tắc LED: app -> mũ, mũ gửi lại trạng thái */
+#define BLYNK_PIN_LED       -1   /* Công tắc LED: app -> đai, đai gửi lại trạng thái */
 #endif
 #ifndef BLYNK_PIN_SIM_FALL
-#define BLYNK_PIN_SIM_FALL  6    /* Gia lap nga: nút Push trên app (app -> mũ), bấm = giống lệnh sim_fall */
+#define BLYNK_PIN_SIM_FALL  6    /* Gia lap nga: nút Push trên app (app -> đai), bấm = giống lệnh sim_fall */
 #endif
 /* Công tắc giả lập nhịp tim / SpO2 (Switch trên app, hai chiều): bật = gửi số giả lập,
    tắt = đo thật. Chỉ có khi build với APP_SIM_VITALS = 1 (xem user_config.h). */
@@ -60,10 +60,10 @@
 #endif
 #endif
 #ifndef BLYNK_PIN_SIM_SMOKE
-#define BLYNK_PIN_SIM_SMOKE -1   /* Nút giả lập khói (app -> mũ) */
+#define BLYNK_PIN_SIM_SMOKE -1   /* Nút giả lập khói (app -> đai) */
 #endif
 #ifndef BLYNK_PIN_CLEAR
-#define BLYNK_PIN_CLEAR     -1   /* Nút tắt cảnh báo (app -> mũ) */
+#define BLYNK_PIN_CLEAR     -1   /* Nút tắt cảnh báo (app -> đai) */
 #endif
 /* Mã sự kiện (Events) để Blynk gửi thông báo lên điện thoại; phải tạo event cùng mã
  * (Event Code) trong template trên blynk.cloud. "" = không gửi. */
@@ -105,7 +105,7 @@
 /* Ngưỡng tín hiệu quang MAX30102 (giá trị sau khi đổi 18 -> 16 bit). */
 #define APP_MAX_FINGER_MIN 2000U
 #define APP_MAX_SATURATION 65000U
-#define APP_MAX_BAD_SAMPLES 10U  /* ngoài dải liên tục 0.1 s -> coi là đã bỏ tay / tháo mũ */
+#define APP_MAX_BAD_SAMPLES 10U  /* ngoài dải liên tục 0.1 s -> coi là đã bỏ tay / tháo đai */
 /* Chỉ tính SpO2 khi nhịp đủ mạnh: dao động IR / mức nền >= 0.2%. Nhịp yếu hơn (ấn tay quá
    mạnh, đặt lệch) thì kênh đỏ chủ yếu là nhiễu, tỉ số R bị phồng và SpO2 ra thấp sai (~80%). */
 #define APP_SPO2_MIN_PERFUSION 0.002f

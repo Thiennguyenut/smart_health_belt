@@ -147,8 +147,8 @@ void cloud_task(void)
 
     /* Cảnh báo mới -> sự kiện để điện thoại hiện thông báo */
     if (g_app.alarm != last_alarm) {
-        if (g_app.alarm == ALARM_MOTION) send_event(BLYNK_EVENT_FALL, "Mũ phát hiện ngã / va chạm mạnh");
-        if (g_app.alarm == ALARM_SMOKE) send_event(BLYNK_EVENT_SMOKE, "Mũ phát hiện khói / khí gas");
+        if (g_app.alarm == ALARM_MOTION) send_event(BLYNK_EVENT_FALL, "Đai phát hiện ngã / va chạm mạnh");
+        if (g_app.alarm == ALARM_SMOKE) send_event(BLYNK_EVENT_SMOKE, "Đai phát hiện khói / khí gas");
         last_alarm = g_app.alarm;
     }
 
@@ -164,7 +164,7 @@ void cloud_task(void)
     update(&streams[S_ALARM], true, g_app.alarm, NULL, now);
     update(&streams[S_STATUS], true, status_key, status, now);
     update(&streams[S_LED], true, g_app.base_led ? 1 : 0, NULL, now);
-    /* Gửi lại trạng thái công tắc: mũ khởi động lại luôn ở "tắt", nút trên app tự về khớp */
+    /* Gửi lại trạng thái công tắc: đai khởi động lại luôn ở "tắt", nút trên app tự về khớp */
     update(&streams[S_SIMV], true, g_app.sim_vitals ? 1 : 0, NULL, now);
     update(&streams[S_TEMP], env, g_app.temp_x10, NULL, now);
     update(&streams[S_HUM], env, g_app.humidity_x10, NULL, now);

@@ -10,7 +10,7 @@ FLASH_BASE = 0x08000000
 FLASH_SIZE = 64 * 1024
 RAM_BASE = 0x20000000
 RAM_END = RAM_BASE + 20 * 1024
-TARGETS = ("smart_helmet",)
+TARGETS = ("smart_health_belt",)
 
 
 def symbols_for(elf):

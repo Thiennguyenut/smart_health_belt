@@ -3,7 +3,7 @@
 /*
  * ESP-01 (firmware ESP-AT) trên USART2 PA2/PA3, kết nối Blynk IoT.
  * Trình tự: AT -> vào Wi-Fi -> mở TCP tới server Blynk (cổng 80) -> đăng nhập bằng
- * auth token -> gửi/nhận bản tin Blynk. Mất kết nối thì tự kết nối lại; mũ vẫn
+ * auth token -> gửi/nhận bản tin Blynk. Mất kết nối thì tự kết nối lại; đai vẫn
  * cảnh báo tại chỗ bình thường khi không có mạng.
  */
 #include <stdbool.h>

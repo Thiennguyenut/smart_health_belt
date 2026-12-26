@@ -57,11 +57,11 @@ static float mpu_dt = 0.01f;
 
 #define MPU6050_I2C_TIMEOUT_MS 3U
 #define MPU6050_TASK_PERIOD_MS 10U
-/* Ngưỡng theo g. Chỉ là điểm khởi đầu: cần hiệu chỉnh trên mũ thật. */
+/* Ngưỡng theo g. Chỉ là điểm khởi đầu: cần hiệu chỉnh khi đeo ở eo. */
 #define MPU6050_FALL_LOW_AVM_THRESHOLD MPU6050_G_X10(4U)       /* 0.4 g: rơi tự do */
 #define MPU6050_FALL_IMPACT_AVM_THRESHOLD MPU6050_G_X10(25U)   /* 2.5 g: chạm đất */
 #define MPU6050_FALL_IMPACT_DELTA_THRESHOLD MPU6050_G_X10(15U) /* tăng 1.5 g trong 10 ms */
-#define MPU6050_FALL_ANGLE_DEG 65.0f                           /* nằm nghiêng ≥ 65 độ */
+#define MPU6050_FALL_ANGLE_DEG 65.0f                           /* nghiêng ≥ 65 độ so với lúc module nằm ngang: đứng thẳng thì module phải nằm ngang */
 #define MPU6050_FALL_STABLE_GVM_THRESHOLD 2500U                /* gần như bất động */
 #define MPU6050_FALL_LOW_WINDOW_MS 500U      /* sau khi rơi, chờ cú chạm trong 500 ms */
 #define MPU6050_FALL_IMPACT_WINDOW_MS 800U   /* sau khi chạm, tư thế nằm phải bắt đầu trong 800 ms */
@@ -367,7 +367,7 @@ static uint8_t mpu6050_write_reg(uint8_t reg, uint8_t val)
  *         được làm dần trong mpu6050_init_step(). Lỗi I2C ở bước nào thì thử lại
  *         sau 2 s, không làm chậm các thiết bị khác. Bản gốc có bước hiệu chuẩn
  *         gyro chặn lúc khởi động; bản này bỏ đi và chỉ dùng tự hiệu chuẩn khi
- *         mũ đứng yên (mpu6050_gyro_bias_autocal).
+ *         đai đứng yên (mpu6050_gyro_bias_autocal).
  */
 void mpu6050_init(void)
 {

@@ -12,9 +12,9 @@
  *     #define BLYNK_HOST         "sgp1.blynk.cloud"
  * File đó được tự động include nếu tồn tại. Mẫu: config/user_config.private.example.h
  */
-/* Host test (HELMET_HOST_TEST) dùng thông tin giả, bản nộp (HELMET_PUBLIC_BUILD) để trống:
+/* Host test (BELT_HOST_TEST) dùng thông tin giả, bản nộp (BELT_PUBLIC_BUILD) để trống:
  * cả hai đều không đọc file của nhóm. */
-#if defined(__has_include) && !defined(HELMET_HOST_TEST) && !defined(HELMET_PUBLIC_BUILD)
+#if defined(__has_include) && !defined(BELT_HOST_TEST) && !defined(BELT_PUBLIC_BUILD)
 #if __has_include("user_config.private.h")
 #include "user_config.private.h"
 #endif

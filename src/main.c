@@ -1,5 +1,5 @@
 /*
- * Firmware Mũ bảo hiểm thông minh - STM32F103C8T6 (Blue Pill), schematic V0.12.
+ * Firmware Đai sức khỏe thông minh đeo eo - STM32F103C8T6 (Blue Pill), schematic V0.12.
  *
  * Bộ lập lịch hợp tác: mỗi tác vụ ngắn và không chặn; main() gọi từng tác vụ khi
  * đến chu kỳ của nó. Dữ liệu đi qua bản ghi dùng chung g_app:
@@ -95,12 +95,12 @@ scheduled_task_t g_tasks[] = {
 int main(void)
 {
     platform_init();
-    platform_log("\r\n=== SMART HELMET V0.12 (STM32F103C8T6) ===\r\n");
+    platform_log("\r\n=== SMART HEALTH BELT V0.12 (STM32F103C8T6) ===\r\n");
     platform_log("MPU6050=I2C1 PB6/PB7 | MAX30102=I2C2 PB10/PB11 | DHT11=PA8 | MQ-2=PA0\r\n");
     platform_log("ESP-01=USART2 PA2/PA3 | LED out=PB12 in=PB13 | debug=USART1 115200\r\n");
     platform_log(APP_DEMO_MODE ? "DEMO MODE: MQ-2 warm-up 20 s\r\n" : "MQ-2 warm-up 180 s\r\n");
     if (APP_SIM_VITALS) platform_log("SIM VITALS available: Blynk V7 switch / sim_vitals_on = simulated HR/SpO2\r\n");
-    platform_log("Keep the helmet still for ~2 s (gyro calibration). Data: Blynk app. Type 'help'.\r\n");
+    platform_log("Keep the belt still for ~2 s (gyro calibration). Data: Blynk app. Type 'help'.\r\n");
     sensors_init();
     platform_watchdog_init();
     for (;;) {

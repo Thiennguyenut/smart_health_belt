@@ -1,3 +1,18 @@
+# Cập nhật 26/12/2026 (đổi tên thành Smart Health Belt)
+
+Sản phẩm chuyển từ mũ bảo hiểm sang đai đeo ở eo. Tính năng và thuật toán giữ nguyên; chỉ đổi tên file build (`smart_helmet.*` → `smart_health_belt.*`), macro `HELMET_*` → `BELT_*`, banner UART và nội dung thông báo Blynk.
+
+| Check | Result |
+|---|---|
+| ARM-GCC build (-Wall -Wextra -Werror) | PASS — `firmware/`: Flash 33,476 B / 64 KB, RAM 8,536 B / 20 KB |
+| Host tests | PASS — 61 logic checks + 73 driver checks (`host-tests-log.txt`) |
+| `tools/verify_firmware.py` | PASS — `firmware-checks.json` (HEX SHA256 `3dd0cc97c22ebf9d43dd013ba2fb2a002e723ce4f475638089c69878c052f2e2`) |
+| Hardware | **Chưa nạp** bản này lên mạch. Chưa thử khi đeo ở eo; hướng gắn MPU6050 trên đai chưa kiểm tra (góc ngã 65° tính so với lúc module nằm ngang) |
+
+Các mục bên dưới là kết quả của những bản trước, giữ nguyên tên cũ để đối chiếu.
+
+---
+
 # Cập nhật 01/12/2026 (chạy thử trên mạch thật)
 
 Cách kiểm tra phần cứng: nạp `build/bin/smart_helmet.hex` (bản có Wi-Fi / token của nhóm) qua ST-Link, rồi đọc biến trong RAM khi mạch đang chạy (`STM32_Programmer_CLI ... mode=HOTPLUG`, script `tools/max_status.ps1`).
