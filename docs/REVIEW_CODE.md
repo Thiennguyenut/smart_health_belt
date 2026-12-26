@@ -325,7 +325,7 @@ if ((GPIOB->IDR & (scl|sda)) != (scl|sda)) return false;
 
 #### m8 – Gói telemetry bị bỏ qua âm thầm khi ESP đang bận — ✅ Đã sửa (khi chuyển sang Blynk)
 - **Vị trí cũ:** `src/main.c` → `telemetry_task()`: `(void)esp8266_publish(...)` — gói mới bị bỏ mà không ghi nhận khi ESP đang `NET_PROMPT/NET_SEND_WAIT`.
-- **Hiện tại:** `telemetry_task` đã được thay bằng `cloud_task` ([src/app/cloud.c](src/app/cloud.c)). ESP có hàng đợi gửi riêng (`queue_buf` 512 B) tách khỏi bản tin đang gửi (`inflight`), nên dữ liệu mới vẫn được xếp hàng khi ESP đang bận. Nếu hàng đợi đầy, `esp8266_queue()` trả về `false` và datastream đó **không bị đánh dấu là đã gửi**, nên lần chạy sau (1 s) sẽ gửi lại — không còn mất dữ liệu âm thầm. Lỗi phía server (vd vượt hạn mức tin nhắn) được đếm trong `g_app.cloud_errors`.
+- **Hiện tại:** `telemetry_task` đã được thay bằng `cloud_task` ([src/app/cloud.c](../src/app/cloud.c)). ESP có hàng đợi gửi riêng (`queue_buf` 512 B) tách khỏi bản tin đang gửi (`inflight`), nên dữ liệu mới vẫn được xếp hàng khi ESP đang bận. Nếu hàng đợi đầy, `esp8266_queue()` trả về `false` và datastream đó **không bị đánh dấu là đã gửi**, nên lần chạy sau (1 s) sẽ gửi lại — không còn mất dữ liệu âm thầm. Lỗi phía server (vd vượt hạn mức tin nhắn) được đếm trong `g_app.cloud_errors`.
 
 #### m9 – Scheduler trôi chu kỳ; bảng task là biến toàn cục — 🟠 Sửa một phần
 - **Vị trí:** `src/main.c` → vòng lập lịch, `scheduled_task_t g_tasks[]`

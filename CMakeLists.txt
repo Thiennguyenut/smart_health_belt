@@ -38,6 +38,8 @@ target_link_libraries(smart_health_belt PRIVATE stm32_hal m)
 option(BELT_PUBLIC_BUILD "Build without Wi-Fi password / Blynk token" OFF)
 if(BELT_PUBLIC_BUILD)
     target_compile_definitions(smart_health_belt PRIVATE BELT_PUBLIC_BUILD)
+    # Không ghi đường dẫn thư mục trên máy build vào file ELF công khai
+    target_compile_options(stm32_hal PUBLIC "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=.")
 endif()
 target_compile_options(smart_health_belt PRIVATE -Wall -Wextra -Werror -Wformat=2 -fstack-usage)
 set_target_properties(smart_health_belt PROPERTIES

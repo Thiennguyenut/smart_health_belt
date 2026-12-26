@@ -278,7 +278,7 @@ smart_health_belt/
 ├── tests/                      host test chạy trên PC + platform giả lập
 ├── tools/                      build.ps1, flash.ps1, max_status.ps1, verify_firmware.py
 ├── firmware/                   HEX / BIN / ELF build sẵn (không có Wi-Fi / token)
-└── docs/                       báo cáo, lưu đồ thuật toán, kết quả kiểm thử
+└── docs/                       hướng dẫn đọc code, lưu đồ thuật toán, nguồn gốc code
 ```
 
 Project không dùng file `.ioc`; khởi tạo phần cứng nằm ở `src/platform/platform.c`. Đừng Generate Code của CubeMX đè lên thư mục này.
@@ -290,10 +290,7 @@ Project không dùng file `.ioc`; khởi tạo phần cứng nằm ở `src/plat
 | Tài liệu | Nội dung |
 |---|---|
 | ⭐ [4. Hướng dẫn đọc hiểu thuật toán](docs/4.HUONG_DAN_DOC_HIEU_THUAT_TOAN.md) | **Đọc đầu tiên**: giải thích toàn bộ code theo luồng dữ liệu |
-| [1. Review code](docs/1.REVIEW_CODE.md) | Các lỗi tìm được, mức độ, cách sửa; lỗi phát hiện trên mạch thật |
-| [2. Báo cáo review & thuyết minh giải thuật](docs/2.BAO_CAO_REVIEW_CODE_VA_THUYET_MINH_GIAI_THUAT.md) | Báo cáo nộp: bộ nhớ, kiểm thử, công thức |
 | [3. Lưu đồ giải thuật](docs/3.LUU_DO_GIAI_THUAT.md) | Lưu đồ từng khối, bảng datastream |
-| [Kết quả kiểm thử](docs/verification/VERIFICATION.md) | Build, host test, kiểm tra file nạp, kết quả trên mạch |
 | [Nguồn gốc code](docs/THIRD_PARTY.md) | Phần dùng lại, phần sửa, phần viết mới |
 
 ## ⚠️ Giới hạn
@@ -307,4 +304,4 @@ Project không dùng file `.ioc`; khởi tạo phần cứng nằm ở `src/plat
 
 ## 📄 Giấy phép và nguồn gốc
 
-Phát hành theo **Apache-2.0** ([`LICENSE.upstream`](LICENSE.upstream)). Driver MPU6050 (bộ lọc Mahony, máy trạng thái ngã) và ý tưởng bộ lập lịch được kế thừa và sửa từ [rsecss/helmet](https://github.com/rsecss/helmet). Driver MAX30102, thuật toán nhịp tim / SpO2, ESP-AT và giao thức Blynk được viết mới. ST HAL / CMSIS giữ nguyên giấy phép gốc trong `vendor/`. Chi tiết: [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md).
+Phát hành theo **Apache-2.0** ([`LICENSE.upstream`](LICENSE.upstream)). Driver MPU6050 (bộ lọc Mahony, máy trạng thái ngã) và ý tưởng bộ lập lịch được kế thừa và sửa từ [rsecss/helmet](https://github.com/rsecss/helmet). Driver MAX30102, thuật toán nhịp tim / SpO2, ESP-AT và giao thức Blynk được viết mới. ST HAL / CMSIS giữ nguyên giấy phép gốc trong `vendor/`. Chi tiết: [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md).

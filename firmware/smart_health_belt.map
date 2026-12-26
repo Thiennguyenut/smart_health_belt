@@ -2246,8 +2246,8 @@ Discarded input sections
  .debug_macro   0x00000000      0x46a libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
  .debug_macro   0x00000000      0x1b5 libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
  .debug_macro   0x00000000       0x83 libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
- .debug_line    0x00000000      0xe8d libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
- .debug_str     0x00000000    0x82139 libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
+ .debug_line    0x00000000      0xe38 libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
+ .debug_str     0x00000000    0x8210d libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
  .comment       0x00000000       0x46 libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
  .debug_frame   0x00000000      0x14c libstm32_hal.a(stm32f1xx_hal_dma.c.obj)
  .ARM.attributes
@@ -3822,54 +3822,54 @@ LOAD linker stubs
  .debug_macro   0x000193cd      0x1aa libstm32_hal.a(stm32f1xx_hal_adc_ex.c.obj)
  .debug_macro   0x00019577      0x198 libstm32_hal.a(stm32f1xx_hal_rcc_ex.c.obj)
 
-.debug_line     0x00000000    0x14802
- .debug_line    0x00000000      0x98b CMakeFiles/smart_health_belt.dir/src/main.c.obj
- .debug_line    0x0000098b     0x10ba CMakeFiles/smart_health_belt.dir/src/app/app_logic.c.obj
- .debug_line    0x00001a45      0x835 CMakeFiles/smart_health_belt.dir/src/app/command.c.obj
- .debug_line    0x0000227a      0x749 CMakeFiles/smart_health_belt.dir/src/app/sensors.c.obj
- .debug_line    0x000029c3      0xc87 CMakeFiles/smart_health_belt.dir/src/app/cloud.c.obj
- .debug_line    0x0000364a     0x15e0 CMakeFiles/smart_health_belt.dir/src/drivers/mpu6050.c.obj
- .debug_line    0x00004c2a      0xbc6 CMakeFiles/smart_health_belt.dir/src/drivers/max30102.c.obj
- .debug_line    0x000057f0      0x94e CMakeFiles/smart_health_belt.dir/src/drivers/dht11.c.obj
- .debug_line    0x0000613e     0x12af CMakeFiles/smart_health_belt.dir/src/drivers/esp8266.c.obj
- .debug_line    0x000073ed      0x67c CMakeFiles/smart_health_belt.dir/src/drivers/esp_protocol.c.obj
- .debug_line    0x00007a69      0x6b1 CMakeFiles/smart_health_belt.dir/src/drivers/blynk_protocol.c.obj
- .debug_line    0x0000811a     0x14eb CMakeFiles/smart_health_belt.dir/src/platform/platform.c.obj
- .debug_line    0x00009605      0x638 CMakeFiles/smart_health_belt.dir/board/system_stm32f1xx.c.obj
- .debug_line    0x00009c3d       0x71 CMakeFiles/smart_health_belt.dir/board/startup_stm32f103c8.S.obj
- .debug_line    0x00009cae      0x8f6 libstm32_hal.a(stm32f1xx_hal.c.obj)
- .debug_line    0x0000a5a4      0xaa5 libstm32_hal.a(stm32f1xx_hal_cortex.c.obj)
- .debug_line    0x0000b049     0x103c libstm32_hal.a(stm32f1xx_hal_rcc.c.obj)
- .debug_line    0x0000c085      0x975 libstm32_hal.a(stm32f1xx_hal_gpio.c.obj)
- .debug_line    0x0000c9fa     0x53bd libstm32_hal.a(stm32f1xx_hal_i2c.c.obj)
- .debug_line    0x00011db7     0x125b libstm32_hal.a(stm32f1xx_hal_adc.c.obj)
- .debug_line    0x00013012      0xf75 libstm32_hal.a(stm32f1xx_hal_adc_ex.c.obj)
- .debug_line    0x00013f87      0x87b libstm32_hal.a(stm32f1xx_hal_rcc_ex.c.obj)
+.debug_line     0x00000000    0x14055
+ .debug_line    0x00000000      0x8d7 CMakeFiles/smart_health_belt.dir/src/main.c.obj
+ .debug_line    0x000008d7     0x10ad CMakeFiles/smart_health_belt.dir/src/app/app_logic.c.obj
+ .debug_line    0x00001984      0x794 CMakeFiles/smart_health_belt.dir/src/app/command.c.obj
+ .debug_line    0x00002118      0x6ac CMakeFiles/smart_health_belt.dir/src/app/sensors.c.obj
+ .debug_line    0x000027c4      0xbec CMakeFiles/smart_health_belt.dir/src/app/cloud.c.obj
+ .debug_line    0x000033b0     0x1559 CMakeFiles/smart_health_belt.dir/src/drivers/mpu6050.c.obj
+ .debug_line    0x00004909      0xb32 CMakeFiles/smart_health_belt.dir/src/drivers/max30102.c.obj
+ .debug_line    0x0000543b      0x8ad CMakeFiles/smart_health_belt.dir/src/drivers/dht11.c.obj
+ .debug_line    0x00005ce8     0x1220 CMakeFiles/smart_health_belt.dir/src/drivers/esp8266.c.obj
+ .debug_line    0x00006f08      0x67e CMakeFiles/smart_health_belt.dir/src/drivers/esp_protocol.c.obj
+ .debug_line    0x00007586      0x6bd CMakeFiles/smart_health_belt.dir/src/drivers/blynk_protocol.c.obj
+ .debug_line    0x00007c43     0x1493 CMakeFiles/smart_health_belt.dir/src/platform/platform.c.obj
+ .debug_line    0x000090d6      0x5ce CMakeFiles/smart_health_belt.dir/board/system_stm32f1xx.c.obj
+ .debug_line    0x000096a4       0x71 CMakeFiles/smart_health_belt.dir/board/startup_stm32f103c8.S.obj
+ .debug_line    0x00009715      0x8b7 libstm32_hal.a(stm32f1xx_hal.c.obj)
+ .debug_line    0x00009fcc      0xa59 libstm32_hal.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_line    0x0000aa25      0xfeb libstm32_hal.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_line    0x0000ba10      0x919 libstm32_hal.a(stm32f1xx_hal_gpio.c.obj)
+ .debug_line    0x0000c329     0x53cc libstm32_hal.a(stm32f1xx_hal_i2c.c.obj)
+ .debug_line    0x000116f5     0x1224 libstm32_hal.a(stm32f1xx_hal_adc.c.obj)
+ .debug_line    0x00012919      0xf25 libstm32_hal.a(stm32f1xx_hal_adc_ex.c.obj)
+ .debug_line    0x0001383e      0x817 libstm32_hal.a(stm32f1xx_hal_rcc_ex.c.obj)
 
-.debug_str      0x00000000    0x8a148
- .debug_str     0x00000000    0x8a148 CMakeFiles/smart_health_belt.dir/src/main.c.obj
-                              0x85268 (size before relaxing)
- .debug_str     0x0008a148     0x8061 CMakeFiles/smart_health_belt.dir/src/app/app_logic.c.obj
- .debug_str     0x0008a148    0x84c13 CMakeFiles/smart_health_belt.dir/src/app/command.c.obj
- .debug_str     0x0008a148    0x82197 CMakeFiles/smart_health_belt.dir/src/app/sensors.c.obj
- .debug_str     0x0008a148    0x85846 CMakeFiles/smart_health_belt.dir/src/app/cloud.c.obj
- .debug_str     0x0008a148    0x86221 CMakeFiles/smart_health_belt.dir/src/drivers/mpu6050.c.obj
- .debug_str     0x0008a148    0x82c46 CMakeFiles/smart_health_belt.dir/src/drivers/max30102.c.obj
- .debug_str     0x0008a148    0x84c39 CMakeFiles/smart_health_belt.dir/src/drivers/dht11.c.obj
- .debug_str     0x0008a148    0x85a9f CMakeFiles/smart_health_belt.dir/src/drivers/esp8266.c.obj
- .debug_str     0x0008a148     0x6dab CMakeFiles/smart_health_belt.dir/src/drivers/esp_protocol.c.obj
- .debug_str     0x0008a148     0x72c8 CMakeFiles/smart_health_belt.dir/src/drivers/blynk_protocol.c.obj
- .debug_str     0x0008a148    0x85b21 CMakeFiles/smart_health_belt.dir/src/platform/platform.c.obj
- .debug_str     0x0008a148    0x81da8 CMakeFiles/smart_health_belt.dir/board/system_stm32f1xx.c.obj
- .debug_str     0x0008a148       0x85 CMakeFiles/smart_health_belt.dir/board/startup_stm32f103c8.S.obj
- .debug_str     0x0008a148    0x824c3 libstm32_hal.a(stm32f1xx_hal.c.obj)
- .debug_str     0x0008a148    0x8240f libstm32_hal.a(stm32f1xx_hal_cortex.c.obj)
- .debug_str     0x0008a148    0x821bf libstm32_hal.a(stm32f1xx_hal_rcc.c.obj)
- .debug_str     0x0008a148    0x82116 libstm32_hal.a(stm32f1xx_hal_gpio.c.obj)
- .debug_str     0x0008a148    0x82e57 libstm32_hal.a(stm32f1xx_hal_i2c.c.obj)
- .debug_str     0x0008a148    0x82474 libstm32_hal.a(stm32f1xx_hal_adc.c.obj)
- .debug_str     0x0008a148    0x8245c libstm32_hal.a(stm32f1xx_hal_adc_ex.c.obj)
- .debug_str     0x0008a148    0x81f0f libstm32_hal.a(stm32f1xx_hal_rcc_ex.c.obj)
+.debug_str      0x00000000    0x89f4e
+ .debug_str     0x00000000    0x89f4e CMakeFiles/smart_health_belt.dir/src/main.c.obj
+                              0x8523c (size before relaxing)
+ .debug_str     0x00089f4e     0x8035 CMakeFiles/smart_health_belt.dir/src/app/app_logic.c.obj
+ .debug_str     0x00089f4e    0x84be7 CMakeFiles/smart_health_belt.dir/src/app/command.c.obj
+ .debug_str     0x00089f4e    0x8216b CMakeFiles/smart_health_belt.dir/src/app/sensors.c.obj
+ .debug_str     0x00089f4e    0x8581a CMakeFiles/smart_health_belt.dir/src/app/cloud.c.obj
+ .debug_str     0x00089f4e    0x861f5 CMakeFiles/smart_health_belt.dir/src/drivers/mpu6050.c.obj
+ .debug_str     0x00089f4e    0x82c1a CMakeFiles/smart_health_belt.dir/src/drivers/max30102.c.obj
+ .debug_str     0x00089f4e    0x84c0d CMakeFiles/smart_health_belt.dir/src/drivers/dht11.c.obj
+ .debug_str     0x00089f4e    0x85a73 CMakeFiles/smart_health_belt.dir/src/drivers/esp8266.c.obj
+ .debug_str     0x00089f4e     0x6d7f CMakeFiles/smart_health_belt.dir/src/drivers/esp_protocol.c.obj
+ .debug_str     0x00089f4e     0x729c CMakeFiles/smart_health_belt.dir/src/drivers/blynk_protocol.c.obj
+ .debug_str     0x00089f4e    0x85af5 CMakeFiles/smart_health_belt.dir/src/platform/platform.c.obj
+ .debug_str     0x00089f4e    0x81d7c CMakeFiles/smart_health_belt.dir/board/system_stm32f1xx.c.obj
+ .debug_str     0x00089f4e       0x59 CMakeFiles/smart_health_belt.dir/board/startup_stm32f103c8.S.obj
+ .debug_str     0x00089f4e    0x82497 libstm32_hal.a(stm32f1xx_hal.c.obj)
+ .debug_str     0x00089f4e    0x823e3 libstm32_hal.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_str     0x00089f4e    0x82193 libstm32_hal.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_str     0x00089f4e    0x820ea libstm32_hal.a(stm32f1xx_hal_gpio.c.obj)
+ .debug_str     0x00089f4e    0x82e2b libstm32_hal.a(stm32f1xx_hal_i2c.c.obj)
+ .debug_str     0x00089f4e    0x82448 libstm32_hal.a(stm32f1xx_hal_adc.c.obj)
+ .debug_str     0x00089f4e    0x82430 libstm32_hal.a(stm32f1xx_hal_adc_ex.c.obj)
+ .debug_str     0x00089f4e    0x81ee3 libstm32_hal.a(stm32f1xx_hal_rcc_ex.c.obj)
 
 .debug_frame    0x00000000     0x26d0
  .debug_frame   0x00000000       0x8c CMakeFiles/smart_health_belt.dir/src/main.c.obj
@@ -3942,33 +3942,33 @@ LOAD linker stubs
  .debug_frame   0x000026b0       0x20 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libnosys.a(sbrk.o)
 
 .debug_line_str
-                0x00000000      0x229
+                0x00000000      0x1fd
  .debug_line_str
-                0x00000000      0x229 CMakeFiles/smart_health_belt.dir/board/startup_stm32f103c8.S.obj
-                                 0x59 (size before relaxing)
+                0x00000000      0x1fd CMakeFiles/smart_health_belt.dir/board/startup_stm32f103c8.S.obj
+                                 0x2d (size before relaxing)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpdf2.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpdf2.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_unorddf2.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_unorddf2.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_fixunsdfsi.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_fixunsdfsi.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_fixsfsi.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_fixsfsi.o)
  .debug_line_str
-                0x00000229       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_fixunssfsi.o)
+                0x000001fd       0xca C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libgcc.a(_arm_fixunssfsi.o)
  .debug_line_str
-                0x00000229       0xe6 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libc_nano.a(libc_a-strcmp.o)
+                0x000001fd       0xe6 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libc_nano.a(libc_a-strcmp.o)
  .debug_line_str
-                0x00000229       0xe7 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libc_nano.a(libc_a-strlen.o)
+                0x000001fd       0xe7 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp\libc_nano.a(libc_a-strlen.o)

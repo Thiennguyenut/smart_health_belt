@@ -65,7 +65,7 @@ Các test bổ sung sau khi chạy trên mạch thật (mục 3.10): ESP báo `C
 
 Riêng với MAX30102, test mô phỏng kiểm tra: từ chối Part ID sai (kể cả `0x11` của MAX30100), cấu hình đúng các thanh ghi `0x08/0x0A/0x0C/0x0D/0x09`, giải mã mẫu 18-bit, phát hiện tràn FIFO, chờ 2 s rồi khởi tạo lại khi lỗi bus, và báo mất dữ liệu khi FIFO không có mẫu mới quá 1.5 s. Thuật toán HR/SpO2 được thử với sóng sin tổng hợp 1.2 Hz (72 bpm) → kết quả 69–75 bpm, SpO2 96.5–98.5 %.
 
-**b) Kiểm tra file nạp** — công cụ [tools/verify_firmware.py](tools/verify_firmware.py) kiểm tra giới hạn Flash/RAM, bảng vector ngắt, checksum Intel HEX và sự trùng khớp HEX/BIN:
+**b) Kiểm tra file nạp** — công cụ [tools/verify_firmware.py](../tools/verify_firmware.py) kiểm tra giới hạn Flash/RAM, bảng vector ngắt, checksum Intel HEX và sự trùng khớp HEX/BIN:
 
 ```json
 {
@@ -95,7 +95,7 @@ Trong các đợt rà soát và review code (Lần 1, Lần 2 và đợt chuẩn
 ### 3.1. Chốt sử dụng cảm biến tim mạch MAX30102 (bỏ MAX30100)
 - **Lý do chuyển đổi:** MAX30100 thế hệ cũ chỉ có FIFO 16 mẫu, mỗi mẫu 4 byte (16-bit), và bản đồ thanh ghi khác hoàn toàn. MAX30102 có FIFO 32 mẫu, ADC 18-bit và dải dòng LED rộng hơn, cho biên độ tín hiệu tốt hơn khi đo ở đầu ngón tay đặt lên cảm biến trên đai.
 - **Quyết định của nhóm:** chỉ dùng MAX30102. Toàn bộ code hỗ trợ MAX30100 đã được gỡ khỏi firmware để driver gọn và dễ thuyết minh.
-- **Cải tiến triển khai** trong [src/drivers/max30102.c](src/drivers/max30102.c):
+- **Cải tiến triển khai** trong [src/drivers/max30102.c](../src/drivers/max30102.c):
   - Đọc thanh ghi `PART_ID (0xFF)` và chỉ cấu hình khi nhận đúng `0x15` (MAX30102); Part ID khác (kể cả `0x11` của MAX30100) bị coi là lỗi, driver chờ 2 s rồi thử lại.
   - Khởi tạo không chặn: ghi bit `RESET` (`MODE_CONFIG 0x09 = 0x40`), sau đó mỗi 10 ms kiểm tra bit này tự xóa (tối đa 150 ms), không dùng `HAL_Delay`.
   - Cấu hình:
@@ -116,7 +116,7 @@ Trong các đợt rà soát và review code (Lần 1, Lần 2 và đợt chuẩn
 ### 3.2. Khắc phục lỗi Critical C1: Bổ sung Watchdog phần cứng độc lập (IWDG 2.5 s)
 - **Vấn đề trước đây:** Firmware không có Watchdog. Khi MCU gặp nhiễu hoặc kẹt bus I2C, hệ thống có thể bị treo mà không ai biết.
 - **Giải pháp:**
-  - Bổ sung `platform_watchdog_init()` và `platform_watchdog_kick()` trong [src/platform/platform.c](src/platform/platform.c).
+  - Bổ sung `platform_watchdog_init()` và `platform_watchdog_kick()` trong [src/platform/platform.c](../src/platform/platform.c).
   - IWDG chu kỳ xấp xỉ $2.5\text{ s}$ ($f_{\text{LSI}} = 40\text{ kHz}$, prescaler 64, $\text{RLR} = 1562$).
   - Vòng lặp chính của bộ lập lịch gọi `platform_watchdog_kick()` mỗi vòng. Nếu một tác vụ bị treo quá 2.5 s, IWDG tự reset chip.
   - Cấu hình `DBGMCU_CR_DBG_IWDG_STOP` để khi dừng breakpoint bằng ST-Link, Watchdog cũng dừng đếm, không gây reset khi gỡ lỗi.
@@ -124,7 +124,7 @@ Trong các đợt rà soát và review code (Lần 1, Lần 2 và đợt chuẩn
 ### 3.3. Khắc phục lỗi Critical C2: Lưu giữ cảnh báo an toàn (Fail-Safe Fall Latch)
 - **Vấn đề trước đây:** Khi ngã, va đập có thể làm dây I2C chập chờn. Driver MPU6050 cũ khi đọc I2C lỗi lập tức xóa `fall_flag` và `collision_flag`, khiến cảnh báo ngã bị tắt mất.
 - **Giải pháp:**
-  - Trong [src/drivers/mpu6050.c](src/drivers/mpu6050.c): khi đọc I2C thất bại, chỉ đánh dấu cần cấu hình lại (`mpu6050_configured = 0`), **không xóa `fall_flag`, `collision_flag` và giá trị bù trôi gyro đã hiệu chuẩn**.
+  - Trong [src/drivers/mpu6050.c](../src/drivers/mpu6050.c): khi đọc I2C thất bại, chỉ đánh dấu cần cấu hình lại (`mpu6050_configured = 0`), **không xóa `fall_flag`, `collision_flag` và giá trị bù trôi gyro đã hiệu chuẩn**.
   - Cờ ngã được giữ tối thiểu 10 s và chỉ tự hạ khi người đeo không còn ở tư thế nằm nghiêng liên tục 1.5 s; tầng ứng dụng giữ thêm cảnh báo 15 s sau lần kích hoạt cuối.
 
 ### 3.4. Khắc phục lỗi Major M1 & M2: Gia tốc kế ±16g, tách Va đập khỏi Hiệu chuẩn Con quay
@@ -137,7 +137,7 @@ Trong các đợt rà soát và review code (Lần 1, Lần 2 và đợt chuẩn
 
 ### 3.5. Khắc phục lỗi Major M3: Bộ lọc thông cao triệt tiêu trôi nền (PPG Detrending)
 - **Vấn đề trước đây:** Tín hiệu quang học của MAX30102 luôn có thành phần trôi chậm (DC drift) do nhịp thở hoặc xê dịch cơ học. Thuật toán tự tương quan cũ không lọc trôi nền nên hệ số tương quan luôn cực đại ở độ trễ nhỏ nhất $\text{lag} = 8$, khiến nhịp tim bị khóa nhầm ở **188 bpm**.
-- **Giải pháp** trong [src/app/app_logic.c](src/app/app_logic.c):
+- **Giải pháp** trong [src/app/app_logic.c](../src/app/app_logic.c):
   - Bộ lọc thông cao trung bình trượt 25 điểm (~1 s):
     $$\text{hp}[i] = \text{ac}[i] - \frac{1}{N_i}\sum_{k=-12}^{12}\text{ac}[i+k]$$
     ($N_i \le 25$, thu hẹp ở hai đầu cửa sổ.)
@@ -160,7 +160,7 @@ Trong các đợt rà soát và review code (Lần 1, Lần 2 và đợt chuẩn
 
 ### 3.8. Hoàn thiện cho buổi demo
 - **Chế độ demo (`APP_DEMO_MODE = 1`, trong `config/user_config.h`):** MQ-2 làm nóng 20 s và lấy đường nền 50 mẫu (5 s), thay vì 180 s và 100 mẫu (10 s).
-- **Lệnh điều khiển** từ nút trên app Blynk hoặc qua UART1 ([src/app/command.c](src/app/command.c)): `sim_fall`, `sim_smoke` (giả lập ngã / khói để trình diễn an toàn), `clear` (tắt cảnh báo đang giữ), `led_on`, `led_off`, `status` (in một lần toàn bộ thông số ra UART), `help`.
+- **Lệnh điều khiển** từ nút trên app Blynk hoặc qua UART1 ([src/app/command.c](../src/app/command.c)): `sim_fall`, `sim_smoke` (giả lập ngã / khói để trình diễn an toàn), `clear` (tắt cảnh báo đang giữ), `led_on`, `led_off`, `status` (in một lần toàn bộ thông số ra UART), `help`.
 - **Xem thông số trên app Blynk IoT** thay cho cổng UART và máy nhận TCP trên laptop (đã bỏ): xem mục 3.9 và 4.5.
 - **Cấu trúc thư mục** tách theo tầng: `src/app` (logic), `src/drivers` (driver thiết bị), `src/platform` (phần cứng), `board`, `config`, `tests`, `tools`, `docs`.
 
@@ -168,9 +168,9 @@ Trong các đợt rà soát và review code (Lần 1, Lần 2 và đợt chuẩn
 - **Yêu cầu:** bỏ việc in thông số định kỳ ra cổng UART và máy nhận TCP trên laptop; xem thông số, nhận cảnh báo và điều khiển đai bằng app **Blynk IoT** trên điện thoại.
 - **Ràng buộc phần cứng:** ESP-01 trên mạch (socket J8, EN và GPIO0 kéo lên 10 kΩ) chạy firmware ESP-AT và không có nút để nạp lại.
 - **Giải pháp:** giữ nguyên ESP-01 và firmware AT. STM32 dùng ESP-01 như modem Wi-Fi, mở TCP tới server Blynk (cổng 80) và tự đóng gói giao thức nhị phân của Blynk:
-  - [src/drivers/blynk_protocol.c](src/drivers/blynk_protocol.c): đóng gói / giải mã bản tin (đăng nhập, ghi chân ảo, sự kiện, ping, phản hồi).
-  - [src/drivers/esp8266.c](src/drivers/esp8266.c): vào Wi-Fi, mở TCP, đăng nhập bằng auth token, hàng đợi gửi, tự ping, nhận lệnh từ app, kết nối lại nhiều cấp.
-  - [src/app/cloud.c](src/app/cloud.c): chọn thông số cần gửi (chỉ gửi khi đổi đáng kể để tiết kiệm hạn mức tin nhắn), sự kiện thông báo đẩy, chuỗi trạng thái tiếng Việt.
+  - [src/drivers/blynk_protocol.c](../src/drivers/blynk_protocol.c): đóng gói / giải mã bản tin (đăng nhập, ghi chân ảo, sự kiện, ping, phản hồi).
+  - [src/drivers/esp8266.c](../src/drivers/esp8266.c): vào Wi-Fi, mở TCP, đăng nhập bằng auth token, hàng đợi gửi, tự ping, nhận lệnh từ app, kết nối lại nhiều cấp.
+  - [src/app/cloud.c](../src/app/cloud.c): chọn thông số cần gửi (chỉ gửi khi đổi đáng kể để tiết kiệm hạn mức tin nhắn), sự kiện thông báo đẩy, chuỗi trạng thái tiếng Việt.
 - **Lỗi phát hiện khi viết test:** byte rác nhận từ trước khi mở kết nối còn nằm trong bộ giải mã làm lệch bản tin đăng nhập; đã sửa bằng cách xóa bộ giải mã mỗi khi mở TCP mới.
 - **Đã kiểm chứng với server Blynk thật** (`sgp1.blynk.cloud`): đăng nhập, gửi thông số, sự kiện `fall_alarm` và nút giả lập ngã V6 đều chạy (mục 3.10).
 
@@ -203,7 +203,7 @@ Các lỗi này không lộ ra khi review hay chạy host test. Cách tìm: nạ
 ## 4. THUYẾT MINH CHI TIẾT CÁC GIẢI THUẬT CỐT LÕI
 
 ### 4.1. Giải thuật Lập lịch Hợp tác (Non-preemptive Cooperative Scheduler)
-Hệ thống sử dụng bảng lập lịch tĩnh gồm 8 tác vụ chu kỳ (trong [src/main.c](src/main.c)):
+Hệ thống sử dụng bảng lập lịch tĩnh gồm 8 tác vụ chu kỳ (trong [src/main.c](../src/main.c)):
 1. `esp8266_task` (1 ms): Máy trạng thái Wi-Fi và bộ phân tích phản hồi AT.
 2. `max30102_task` (10 ms): Đọc FIFO của MAX30102, đưa mẫu vào cửa sổ PPG.
 3. `motion_task` (10 ms): Đọc MPU6050, tính góc nghiêng, AVM/GVM, nhận diện ngã/va chạm.
@@ -284,9 +284,9 @@ Với dải đo $\pm 16g$, $1g = 2048$ LSB; với $\pm 2000^\circ/\text{s}$, $1^
 
 ## 5. HƯỚNG DẪN NẠP CODE VÀO BLUE PILL KHI CÓ PHẦN CỨNG
 
-Bản build sẵn nằm trong thư mục [firmware/](firmware) (cấu hình mặc định: chế độ demo, **không có Wi-Fi / token Blynk**):
-- File nạp chính thức: [smart_health_belt.hex](firmware/smart_health_belt.hex) (hoặc [smart_health_belt.bin](firmware/smart_health_belt.bin))
-- File gỡ lỗi: [smart_health_belt.elf](firmware/smart_health_belt.elf)
+Bản build sẵn nằm trong thư mục [firmware/](../firmware) (cấu hình mặc định: chế độ demo, **không có Wi-Fi / token Blynk**):
+- File nạp chính thức: [smart_health_belt.hex](../firmware/smart_health_belt.hex) (hoặc [smart_health_belt.bin](../firmware/smart_health_belt.bin))
+- File gỡ lỗi: [smart_health_belt.elf](../firmware/smart_health_belt.elf)
 
 Để lên app Blynk: chép `config/user_config.private.example.h` thành `config/user_config.private.h`, điền tên / mật khẩu Wi-Fi, `BLYNK_TEMPLATE_ID`, `BLYNK_AUTH_TOKEN`, `BLYNK_HOST` (vùng server, vd `sgp1.blynk.cloud`), sau đó chạy `./tools/build.ps1` và nạp file mới trong `build/bin/`. Cách tạo template / datastream trên Blynk: README mục 3.
 
